@@ -57,7 +57,7 @@ Enter your choice : """)
     elif search_method == '3' :
         membership_status = input("Enter the status to search : ")
         for each_member in members_list :
-            if each_member.membership_status == membership_status :
+            if each_member.membership_status.lower() == membership_status.lower() :
                 found.append(each_member)
     else :
         print("Invalid search method!")
