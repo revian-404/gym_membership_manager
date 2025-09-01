@@ -1,3 +1,6 @@
+import os
+import time
+
 print("Welcome to the GYM membership manager")
 
 class Member:
@@ -15,6 +18,10 @@ class Member:
         print("-"*20)
 
 members = []
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
 
 def create_user():
     first_name = input("Enter first name : ")
@@ -78,16 +85,26 @@ while True :
     if user_action == '1' :
         members.append(create_user())
         print("Member added successfully!")
+        time.sleep(2)
+
     elif user_action == '2' :
         if members :
             print("Displaying members...")
+            time.sleep(1)
             for each_member in members :
                 each_member.display()
+            time.sleep(5)
         else :
             print("No members to display")
+            time.sleep(2)
+        
     elif user_action == '3' :
         search_member(members)
     elif user_action == '4' :
+        print("Exitin....")
+        time.sleep(1)
         break
     else :
         print("Invalid choice, please enter a valid choice")
+    
+    clear_screen()
